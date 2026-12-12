@@ -1,36 +1,63 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Northstar Outfitters — Checkout App
+
+A lightweight Next.js storefront and checkout application used as a technical interview starter project.
+
+## Tech Stack
+
+- **Framework:** Next.js (App Router) + React + TypeScript
+- **Styling:** Tailwind CSS
+- **Tests:** Vitest
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) to view the storefront.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Environment Variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Copy `.env.example` to `.env.local` if you want to customize the store name or tax rate:
 
-## Learn More
+```bash
+cp .env.example .env.local
+```
 
-To learn more about Next.js, take a look at the following resources:
+| Variable | Default | Description |
+| --- | --- | --- |
+| `NEXT_PUBLIC_STORE_NAME` | `Northstar Outfitters` | Storefront title shown in the header |
+| `TAX_RATE` | `0.0825` | Sales tax rate as a decimal (`0.0825` = 8.25%) |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Available Scripts
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the local Next.js dev server |
+| `npm run build` | Build the production bundle |
+| `npm run start` | Run the production server locally |
+| `npm test` | Run the Vitest unit test suite |
+| `npm run lint` | Run ESLint |
 
-## Deploy on Vercel
+## Project Structure
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```text
+src/
+├── app/
+│   ├── api/
+│   │   ├── checkout/route.ts   # POST to place an order, GET to list orders
+│   │   └── products/route.ts   # GET product catalog
+│   ├── globals.css
+│   ├── layout.tsx
+│   └── page.tsx                # Server Component loading catalog & config
+├── components/
+│   └── StorefrontClient.tsx    # Storefront catalog, cart, and checkout UI
+└── lib/
+    ├── __tests__/
+    │   └── pricing.test.ts     # Unit tests for pricing logic
+    ├── catalog.ts              # Static product catalog
+    ├── orders.ts               # In-memory order store
+    ├── pricing.ts              # Checkout pricing engine
+    └── types.ts                # Shared TypeScript types
+```
